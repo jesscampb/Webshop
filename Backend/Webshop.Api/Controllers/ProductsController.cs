@@ -15,9 +15,33 @@ public class ProductsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAll(CancellationToken cancellationToken)
+    public async Task<IActionResult> GetAll(
+        [FromQuery] string? search = null,
+        [FromQuery] decimal? minPrice = null,
+        [FromQuery] decimal? maxPrice = null,
+        CancellationToken cancellationToken = default)
     {
         var items = await _products.GetAllAsync(cancellationToken);
+        
+        // Apply search filter
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            items = items.Where(p => 
+                p.Name.Contains(search, StringComparison.OrdinalIgnoreCase) ||
+                (p.Description != null && p.Description.Contains(search, StringComparison.OrdinalIgnoreCase))
+            ).ToList();
+        }
+
+        // Apply price range filter
+        if (minPrice.HasValue)
+        {
+            items = items.Where(p => p.Price >= minPrice.Value).ToList();
+        }
+        if (maxPrice.HasValue)
+        {
+            items = items.Where(p => p.Price <= maxPrice.Value).ToList();
+        }
+
         return Ok(items);
     }
 

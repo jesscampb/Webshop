@@ -8,10 +8,20 @@ namespace Webshop.Infrastructure.Services;
 public class OrderService : IOrderService
 {
     private readonly ApplicationDbContext _db;
+    private readonly IPaymentService _paymentService;
+    private readonly IEmailService _emailService;
+    private readonly IDiscountService _discountService;
 
-    public OrderService(ApplicationDbContext db)
+    public OrderService(
+        ApplicationDbContext db, 
+        IPaymentService paymentService,
+        IEmailService emailService,
+        IDiscountService discountService)
     {
         _db = db;
+        _paymentService = paymentService;
+        _emailService = emailService;
+        _discountService = discountService;
     }
 
     public async Task<OrderConfirmationDto> CreateOrderAsync(CreateOrderDto request, CancellationToken cancellationToken = default)
@@ -35,14 +45,18 @@ public class OrderService : IOrderService
         {
             CreatedAtUtc = DateTime.UtcNow,
             CustomerEmail = request.CustomerEmail,
-            Total = 0m
+            CustomerName = request.CustomerName,
+            Subtotal = 0m,
+            DiscountAmount = 0m,
+            Total = 0m,
+            PaymentStatus = "pending"
         };
 
         _db.Orders.Add(order);
         await _db.SaveChangesAsync(cancellationToken);
 
         var items = new List<OrderItem>(request.Items.Count);
-        decimal total = 0m;
+        decimal subtotal = 0m;
 
         foreach (var item in request.Items)
         {
@@ -60,7 +74,7 @@ public class OrderService : IOrderService
 
             var unitPrice = product.Price;
             var lineTotal = unitPrice * item.Quantity;
-            total += lineTotal;
+            subtotal += lineTotal;
 
             items.Add(new OrderItem
             {
@@ -73,12 +87,58 @@ public class OrderService : IOrderService
         }
 
         await _db.OrderItems.AddRangeAsync(items, cancellationToken);
-        order.Total = total;
-        await _db.SaveChangesAsync(cancellationToken);
+        order.Subtotal = subtotal;
 
+        // Apply discount code if provided
+        decimal discountAmount = 0m;
+        if (!string.IsNullOrWhiteSpace(request.DiscountCode))
+        {
+            var discountResult = await _discountService.ApplyDiscountAsync(request.DiscountCode, subtotal, cancellationToken);
+            if (discountResult.IsValid)
+            {
+                discountAmount = discountResult.DiscountAmount;
+                order.DiscountCodeUsed = discountResult.CodeUsed;
+                order.DiscountAmount = discountAmount;
+            }
+        }
+
+        var total = subtotal - discountAmount;
+        order.Total = total;
+
+        // Process payment
+        var paymentResult = await _paymentService.ProcessPaymentAsync(total, "SEK", request.CustomerEmail, cancellationToken);
+        
+        if (paymentResult.Success)
+        {
+            order.PaymentStatus = "paid";
+            order.PaymentTransactionId = paymentResult.TransactionId;
+        }
+        else
+        {
+            order.PaymentStatus = "failed";
+            await transaction.RollbackAsync(cancellationToken);
+            throw new InvalidOperationException($"Payment failed: {paymentResult.ErrorMessage}");
+        }
+
+        await _db.SaveChangesAsync(cancellationToken);
         await transaction.CommitAsync(cancellationToken);
 
-        return new OrderConfirmationDto(order.Id, order.Total, order.CreatedAtUtc);
+        // Send confirmation email
+        await _emailService.SendOrderConfirmationAsync(
+            request.CustomerEmail, 
+            request.CustomerName, 
+            order.Id, 
+            order.Total, 
+            cancellationToken);
+
+        return new OrderConfirmationDto(
+            order.Id, 
+            order.Subtotal,
+            order.DiscountAmount,
+            order.Total, 
+            order.PaymentStatus,
+            order.PaymentTransactionId,
+            order.CreatedAtUtc);
     }
 }
 

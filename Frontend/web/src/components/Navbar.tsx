@@ -25,7 +25,16 @@ export default function Navbar() {
 	const itemCount = cart.reduce((sum, i) => sum + i.quantity, 0);
 
 	return (
-		<nav style={{ display: 'flex', gap: 16, padding: 12, borderBottom: '1px solid #eee' }}>
+		<nav style={{ 
+			display: 'flex', 
+			gap: 16, 
+			padding: 12, 
+			borderBottom: '1px solid #eee',
+			position: 'sticky',
+			top: 0,
+			backgroundColor: 'white',
+			zIndex: 100
+		}}>
 			<Link to="/">Home</Link>
 			<Link to="/cart">Cart ({itemCount})</Link>
 		</nav>

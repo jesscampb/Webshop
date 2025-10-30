@@ -9,16 +9,18 @@ import OrderConfirmation from './pages/OrderConfirmation'
 
 function App() {
   return (
-    <div style={{ display: 'grid', gap: 12, padding: 12 }}>
+    <div style={{ display: 'flex', flexDirection: 'column', minHeight: '100vh' }}>
       <Navbar />
-      <Routes>
-        <Route path="/" element={<ProductList />} />
-        <Route path="/products/:id" element={<ProductDetails />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/checkout" element={<Checkout />} />
-        <Route path="/order/:id/confirmation" element={<OrderConfirmation />} />
-        <Route path="*" element={<Navigate to="/" replace />} />
-      </Routes>
+      <main style={{ flex: '1', padding: 12 }}>
+        <Routes>
+          <Route path="/" element={<ProductList />} />
+          <Route path="/products/:id" element={<ProductDetails />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/order/:id/confirmation" element={<OrderConfirmation />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
     </div>
   )
 }

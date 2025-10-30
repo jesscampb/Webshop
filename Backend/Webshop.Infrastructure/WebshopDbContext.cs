@@ -12,6 +12,7 @@ public class ApplicationDbContext : DbContext
     public DbSet<Product> Products => Set<Product>();
     public DbSet<Order> Orders => Set<Order>();
     public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+    public DbSet<DiscountCode> DiscountCodes => Set<DiscountCode>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -30,8 +31,25 @@ public class ApplicationDbContext : DbContext
         {
             entity.Property(o => o.Total)
                 .HasPrecision(18, 2);
+            entity.Property(o => o.Subtotal)
+                .HasPrecision(18, 2);
+            entity.Property(o => o.DiscountAmount)
+                .HasPrecision(18, 2);
             entity.Property(o => o.CreatedAtUtc)
                 .HasDefaultValueSql("GETUTCDATE()");
+        });
+
+        modelBuilder.Entity<DiscountCode>(entity =>
+        {
+            entity.Property(dc => dc.Code)
+                .IsRequired()
+                .HasMaxLength(50);
+            entity.HasIndex(dc => dc.Code)
+                .IsUnique();
+            entity.Property(dc => dc.DiscountPercent)
+                .HasPrecision(5, 2);
+            entity.Property(dc => dc.DiscountFixedAmount)
+                .HasPrecision(18, 2);
         });
 
         modelBuilder.Entity<OrderItem>(entity =>
