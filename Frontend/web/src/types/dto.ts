@@ -27,6 +27,7 @@ export interface CreateOrderDTO {
 	customerName: string;
 	customerEmail: string;
 	items: CreateOrderItemDTO[];
+	discountCode?: string;
 }
 
 export type OrderStatus = 'pending' | 'paid' | 'shipped' | 'cancelled';
@@ -45,6 +46,13 @@ export interface PaginatedResponse<T> {
 	total: number;
 	page: number;
 	pageSize: number;
+}
+
+export interface DiscountValidationResponse {
+	valid: boolean;
+	discountAmount: number;
+	code: string;
+	error?: string;
 }
 
 

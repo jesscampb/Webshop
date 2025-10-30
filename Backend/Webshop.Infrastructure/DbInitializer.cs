@@ -51,6 +51,52 @@ public static class DbInitializer
             db.Products.AddRange(toAdd);
             await db.SaveChangesAsync(cancellationToken);
         }
+
+        // Seed discount codes
+        var seedDiscountCodes = new List<DiscountCode>
+        {
+            new DiscountCode 
+            { 
+                Code = "WELCOME10", 
+                DiscountPercent = 10m, 
+                IsActive = true,
+                MaxUses = 100
+            },
+            new DiscountCode 
+            { 
+                Code = "SAVE20", 
+                DiscountPercent = 20m, 
+                IsActive = true,
+                ValidUntil = DateTime.UtcNow.AddMonths(3)
+            },
+            new DiscountCode 
+            { 
+                Code = "FREESHIP", 
+                DiscountFixedAmount = 50m, 
+                IsActive = true
+            },
+            new DiscountCode 
+            { 
+                Code = "EXPIRED", 
+                DiscountPercent = 50m, 
+                IsActive = false,
+                ValidUntil = DateTime.UtcNow.AddDays(-1)
+            }
+        };
+
+        var existingCodes = await db.DiscountCodes
+            .Select(dc => dc.Code)
+            .ToListAsync(cancellationToken);
+
+        var codesToAdd = seedDiscountCodes
+            .Where(dc => !existingCodes.Any(c => string.Equals(c, dc.Code, StringComparison.OrdinalIgnoreCase)))
+            .ToList();
+
+        if (codesToAdd.Any())
+        {
+            db.DiscountCodes.AddRange(codesToAdd);
+            await db.SaveChangesAsync(cancellationToken);
+        }
     }
 }
 

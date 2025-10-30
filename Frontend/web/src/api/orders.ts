@@ -5,7 +5,11 @@ import type { CreateOrderDTO, OrderDTO, PaginatedResponse } from '../types/dto';
 // The C# DTO uses PascalCase (OrderId) but JSON will typically be camelCase (orderId).
 export interface OrderConfirmationDTO {
 	orderId: number;
+	subtotal: number;
+	discountAmount: number;
 	total: number;
+	paymentStatus: string;
+	paymentTransactionId?: string;
 	createdAt: string;
 }
 
