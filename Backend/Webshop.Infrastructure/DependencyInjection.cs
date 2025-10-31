@@ -8,14 +8,25 @@ namespace Webshop.Infrastructure;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddInfrastructure(
+        this IServiceCollection services, 
+        IConfiguration configuration,
+        Action<DbContextOptionsBuilder>? dbContextOptions = null)
     {
-        var connectionString = configuration.GetConnectionString("DefaultConnection");
-
-        services.AddDbContext<ApplicationDbContext>(options =>
+        if (dbContextOptions == null)
         {
-            options.UseSqlServer(connectionString);
-        });
+            // Default behavior: Use SQL Server
+            var connectionString = configuration.GetConnectionString("DefaultConnection");
+            services.AddDbContext<ApplicationDbContext>(options =>
+            {
+                options.UseSqlServer(connectionString);
+            });
+        }
+        else
+        {
+            // Custom behavior: Use provided options (e.g., InMemory for testing)
+            services.AddDbContext<ApplicationDbContext>(dbContextOptions);
+        }
 
         services.AddScoped<IProductService, ProductService>();
         services.AddScoped<IOrderService, OrderService>();
