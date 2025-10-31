@@ -1,4 +1,5 @@
 using Webshop.Core.DTOs;
+using Webshop.Core.Entities;
 using Webshop.Core.Validation;
 
 namespace Webshop.Core.UnitTests.Validation;
