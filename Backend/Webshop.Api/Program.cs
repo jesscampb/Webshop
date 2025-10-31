@@ -16,7 +16,21 @@ builder.Services.AddSwaggerGen(c =>
 builder.Services.AddControllers();
 
 // Infrastructure + EF Core (SQL Server)
-builder.Services.AddInfrastructure(builder.Configuration);
+// For testing, skip DbContext registration (will be added in test factory)
+if (builder.Environment.EnvironmentName != "Testing")
+{
+    builder.Services.AddInfrastructure(builder.Configuration);
+}
+else
+{
+    // Register services only (DbContext will be registered by test factory)
+    builder.Services.AddScoped<Webshop.Core.Abstractions.IProductService, Webshop.Infrastructure.Services.ProductService>();
+    builder.Services.AddScoped<Webshop.Core.Abstractions.IOrderService, Webshop.Infrastructure.Services.OrderService>();
+    builder.Services.AddScoped<Webshop.Core.Abstractions.IPaymentService, Webshop.Infrastructure.Services.FakePaymentService>();
+    builder.Services.AddScoped<Webshop.Core.Abstractions.IEmailService, Webshop.Infrastructure.Services.FakeEmailService>();
+    builder.Services.AddScoped<Webshop.Core.Abstractions.IDiscountService, Webshop.Infrastructure.Services.DiscountService>();
+    builder.Services.AddScoped<Webshop.Core.Abstractions.IPricingService, Webshop.Infrastructure.Services.PricingService>();
+}
 
 // CORS
 var frontendBaseUrl = builder.Configuration["Frontend:BaseUrl"]
@@ -61,3 +75,6 @@ await DbInitializer.InitializeAsync(app.Services);
 app.MapGet("/", () => Results.Ok(new { name = "Webshop API", version = "v1" }));
 
 app.Run();
+
+// Make the implicit Program class public for integration tests
+public partial class Program { }
