@@ -5,6 +5,7 @@ using Webshop.Infrastructure;
 
 namespace Webshop.Infrastructure.UnitTests;
 
+[Trait("Category", "Unit")]
 public class DbInitializerTests : IAsyncLifetime
 {
     private IServiceProvider? _services;

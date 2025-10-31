@@ -1,8 +1,9 @@
-using Webshop.Core.Entities;
+using Webshop.Core.DTOs;
 using Webshop.Core.Validation;
 
 namespace Webshop.Core.UnitTests.Validation;
 
+[Trait("Category", "Unit")]
 public class DiscountCodeValidatorTests
 {
     private readonly DiscountCodeValidator _validator;

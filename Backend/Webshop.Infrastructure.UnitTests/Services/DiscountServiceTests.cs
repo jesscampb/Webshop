@@ -4,6 +4,7 @@ using Webshop.Infrastructure.Services;
 
 namespace Webshop.Infrastructure.UnitTests.Services;
 
+[Trait("Category", "Unit")]
 public class DiscountServiceTests
 {
     private ApplicationDbContext CreateInMemoryDbContext()

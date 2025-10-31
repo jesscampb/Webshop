@@ -6,6 +6,7 @@ using Webshop.Core.DTOs;
 
 namespace Webshop.Api.UnitTests.Controllers;
 
+[Trait("Category", "Unit")]
 public class OrdersControllerTests
 {
     private readonly Mock<IOrderService> _mockOrderService;

@@ -3,6 +3,7 @@ using Webshop.Infrastructure.Services;
 
 namespace Webshop.Infrastructure.UnitTests.Services;
 
+[Trait("Category", "Unit")]
 public class PricingServiceTests
 {
     private readonly PricingService _service;

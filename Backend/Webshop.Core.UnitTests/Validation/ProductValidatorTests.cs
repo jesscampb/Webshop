@@ -3,6 +3,7 @@ using Webshop.Core.Validation;
 
 namespace Webshop.Core.UnitTests.Validation;
 
+[Trait("Category", "Unit")]
 public class ProductValidatorTests
 {
     private readonly ProductValidator _validator;

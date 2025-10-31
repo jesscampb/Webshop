@@ -6,6 +6,7 @@ using Webshop.Infrastructure.Services;
 
 namespace Webshop.Api.UnitTests.Controllers;
 
+[Trait("Category", "Unit")]
 public class DiscountsControllerTests
 {
     private readonly Mock<IDiscountService> _mockDiscountService;
