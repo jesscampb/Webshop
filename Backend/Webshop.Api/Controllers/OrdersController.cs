@@ -18,8 +18,19 @@ public class OrdersController : ControllerBase
     [HttpPost]
     public async Task<ActionResult<OrderConfirmationDto>> Create([FromBody] CreateOrderDto request, CancellationToken cancellationToken)
     {
-        var result = await _orders.CreateOrderAsync(request, cancellationToken);
-        return CreatedAtAction(null, new { id = result.OrderId }, result);
+        try
+        {
+            var result = await _orders.CreateOrderAsync(request, cancellationToken);
+            return CreatedAtAction(null, new { id = result.OrderId }, result);
+        }
+        catch (InvalidOperationException ex)
+        {
+            return BadRequest(new { error = ex.Message });
+        }
+        catch (KeyNotFoundException ex)
+        {
+            return BadRequest(new { error = ex.Message });
+        }
     }
 }
 
