@@ -373,7 +373,7 @@ public class ProductValidatorTests
 
         // Assert
         Assert.False(result.IsValid);
-        Assert.True(result.Errors.Any(e => e.Contains("Product price cannot exceed")));
+        Assert.Contains(result.Errors, e => e.Contains("Product price cannot exceed"));
     }
 
     [Fact]

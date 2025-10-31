@@ -381,7 +381,7 @@ public class DiscountCodeValidatorTests
 
         // Assert
         Assert.False(result.IsValid);
-        Assert.True(result.Errors.Any(e => e.Contains("Fixed discount cannot exceed")));
+        Assert.Contains(result.Errors, e => e.Contains("Fixed discount cannot exceed"));
     }
 
     [Fact]
