@@ -22,6 +22,7 @@ public static class DependencyInjection
         services.AddScoped<IPaymentService, FakePaymentService>();
         services.AddScoped<IEmailService, FakeEmailService>();
         services.AddScoped<IDiscountService, DiscountService>();
+        services.AddScoped<IPricingService, PricingService>();
 
         return services;
     }
