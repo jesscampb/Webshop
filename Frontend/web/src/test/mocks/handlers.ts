@@ -127,18 +127,16 @@ export const handlers = [
 
 	// POST /api/Discounts/validate - Validate discount code
 	http.post(`${BASE_URL}/api/Discounts/validate`, async ({ request }) => {
-		const body = await request.json() as {
-			code: string;
-			subtotal: number;
-		};
-
-		const code = body.code?.toUpperCase();
+		// Discount code is sent as query parameters, not JSON body
+		const url = new URL(request.url);
+		const code = url.searchParams.get('code')?.toUpperCase() || '';
+		const subtotal = parseFloat(url.searchParams.get('subtotal') || '0');
 
 		// Mock valid discount codes
 		const validCodes: Record<string, { discountAmount: number }> = {
 			'SAVE10': { discountAmount: 10 },
 			'WELCOME20': { discountAmount: 20 },
-			'SUMMER20': { discountAmount: body.subtotal * 0.2 }, // 20% off
+			'SUMMER20': { discountAmount: subtotal * 0.2 }, // 20% off
 		};
 
 		if (validCodes[code]) {
