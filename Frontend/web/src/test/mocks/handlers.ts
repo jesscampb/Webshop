@@ -2,7 +2,8 @@ import { http, HttpResponse } from 'msw';
 import type { ProductDTO, DiscountValidationResponse, PaginatedResponse } from '../../types/dto';
 import type { OrderConfirmationDTO } from '../../api/orders';
 
-const BASE_URL = 'http://localhost:5000/api';
+// Base URL must match the axios baseURL (from .env: VITE_API_BASE_URL)
+const BASE_URL = 'http://localhost:5275';
 
 // Mock data
 const mockProducts: ProductDTO[] = [
@@ -40,7 +41,7 @@ const mockProducts: ProductDTO[] = [
 
 export const handlers = [
 	// GET /api/Products - List products with optional search and filters
-	http.get(`${BASE_URL}/Products`, ({ request }) => {
+	http.get(`${BASE_URL}/api/Products`, ({ request }) => {
 		const url = new URL(request.url);
 		const search = url.searchParams.get('search');
 		const minPrice = url.searchParams.get('minPrice');
@@ -79,7 +80,7 @@ export const handlers = [
 	}),
 
 	// GET /api/Products/:id - Get single product
-	http.get(`${BASE_URL}/Products/:id`, ({ params }) => {
+	http.get(`${BASE_URL}/api/Products/:id`, ({ params }) => {
 		const { id } = params;
 		const productId = Number(id);
 		const product = mockProducts.find((p) => p.id === productId);
@@ -95,7 +96,7 @@ export const handlers = [
 	}),
 
 	// POST /api/Orders - Create order
-	http.post(`${BASE_URL}/Orders`, async ({ request }) => {
+	http.post(`${BASE_URL}/api/Orders`, async ({ request }) => {
 		const body = await request.json() as {
 			customerName: string;
 			customerEmail: string;
@@ -125,7 +126,7 @@ export const handlers = [
 	}),
 
 	// POST /api/Discounts/validate - Validate discount code
-	http.post(`${BASE_URL}/Discounts/validate`, async ({ request }) => {
+	http.post(`${BASE_URL}/api/Discounts/validate`, async ({ request }) => {
 		const body = await request.json() as {
 			code: string;
 			subtotal: number;
