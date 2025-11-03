@@ -235,7 +235,7 @@ var assemblies = [
       { "name": "Webshop.Core.Validation.CreateOrderItemDtoValidator", "rp": "Webshop.Core_CreateOrderItemDtoValidator.html", "cl": 36, "ucl": 0, "cal": 36, "tl": 61, "cb": 14, "tb": 14, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Webshop.Core.Validation.DiscountCodeValidator", "rp": "Webshop.Core_DiscountCodeValidator.html", "cl": 143, "ucl": 3, "cal": 146, "tl": 203, "cb": 82, "tb": 82, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
       { "name": "Webshop.Core.Validation.ProductValidator", "rp": "Webshop.Core_ProductValidator.html", "cl": 79, "ucl": 2, "cal": 81, "tl": 122, "cb": 34, "tb": 34, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
-      { "name": "Webshop.Core.Validation.ValidationResult", "rp": "Webshop.Core_ValidationResult.html", "cl": 9, "ucl": 7, "cal": 16, "tl": 27, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
+      { "name": "Webshop.Core.Validation.ValidationResult", "rp": "Webshop.Core_ValidationResult.html", "cl": 9, "ucl": 0, "cal": 9, "tl": 17, "cb": 0, "tb": 0, "cm": 0, "fcm": 0, "tm": 0, "lch": [], "bch": [], "mch": [], "mfch": [], "hc": [], "metrics": { } },
     ]},
   {
     "name": "Webshop.Infrastructure",

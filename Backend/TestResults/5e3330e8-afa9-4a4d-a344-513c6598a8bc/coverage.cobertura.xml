@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<coverage line-rate="0.8917" branch-rate="0.9892" version="1.9" timestamp="1762177117" lines-covered="420" lines-valid="471" branches-covered="184" branches-valid="186">
+<coverage line-rate="0.9051" branch-rate="0.9892" version="1.9" timestamp="1762178939" lines-covered="420" lines-valid="464" branches-covered="184" branches-valid="186">
   <sources>
     <source>C:\Users\jessc\Desktop\Teknikfördjupning\Assignment\Webshop\Backend\Webshop.Core\</source>
   </sources>
   <packages>
-    <package name="Webshop.Core" line-rate="0.8917" branch-rate="0.9892" complexity="248">
+    <package name="Webshop.Core" line-rate="0.9051" branch-rate="0.9892" complexity="246">
       <classes>
         <class name="Webshop.Core.Validation.CreateOrderDtoValidator" filename="Validation\CreateOrderDtoValidator.cs" line-rate="0.9503" branch-rate="0.9642000000000001" complexity="59">
           <methods>
@@ -1654,7 +1654,7 @@
             <line number="11" hits="0" branch="False" />
           </lines>
         </class>
-        <class name="Webshop.Core.Validation.ValidationResult" filename="Validation\ValidationResult.cs" line-rate="0.5625" branch-rate="1" complexity="6">
+        <class name="Webshop.Core.Validation.ValidationResult" filename="Validation\ValidationResult.cs" line-rate="1" branch-rate="1" complexity="4">
           <methods>
             <method name="get_IsValid" signature="()" line-rate="1" branch-rate="1" complexity="1">
               <lines>
@@ -1668,16 +1668,9 @@
             </method>
             <method name="AddError" signature="(System.String)" line-rate="1" branch-rate="1" complexity="1">
               <lines>
-                <line number="19" hits="112" branch="False" />
-                <line number="20" hits="112" branch="False" />
-                <line number="21" hits="112" branch="False" />
-              </lines>
-            </method>
-            <method name="AddErrors" signature="(System.Collections.Generic.IEnumerable`1&lt;System.String&gt;)" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="24" hits="0" branch="False" />
-                <line number="25" hits="0" branch="False" />
-                <line number="26" hits="0" branch="False" />
+                <line number="14" hits="112" branch="False" />
+                <line number="15" hits="112" branch="False" />
+                <line number="16" hits="112" branch="False" />
               </lines>
             </method>
             <method name=".ctor" signature="()" line-rate="1" branch-rate="1" complexity="1">
@@ -1688,32 +1681,17 @@
                 <line number="11" hits="113" branch="False" />
               </lines>
             </method>
-            <method name=".ctor" signature="(System.Collections.Generic.IEnumerable`1&lt;System.String&gt;)" line-rate="0" branch-rate="1" complexity="1">
-              <lines>
-                <line number="13" hits="0" branch="False" />
-                <line number="14" hits="0" branch="False" />
-                <line number="15" hits="0" branch="False" />
-                <line number="16" hits="0" branch="False" />
-              </lines>
-            </method>
           </methods>
           <lines>
             <line number="5" hits="113" branch="False" />
             <line number="6" hits="336" branch="False" />
-            <line number="19" hits="112" branch="False" />
-            <line number="20" hits="112" branch="False" />
-            <line number="21" hits="112" branch="False" />
-            <line number="24" hits="0" branch="False" />
-            <line number="25" hits="0" branch="False" />
-            <line number="26" hits="0" branch="False" />
+            <line number="14" hits="112" branch="False" />
+            <line number="15" hits="112" branch="False" />
+            <line number="16" hits="112" branch="False" />
             <line number="8" hits="113" branch="False" />
             <line number="9" hits="113" branch="False" />
             <line number="10" hits="113" branch="False" />
             <line number="11" hits="113" branch="False" />
-            <line number="13" hits="0" branch="False" />
-            <line number="14" hits="0" branch="False" />
-            <line number="15" hits="0" branch="False" />
-            <line number="16" hits="0" branch="False" />
           </lines>
         </class>
         <class name="Webshop.Core.Entities.DiscountCode" filename="Entities\DiscountCode.cs" line-rate="0.8887999999999999" branch-rate="1" complexity="9">
