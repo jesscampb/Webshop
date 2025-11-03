@@ -68,6 +68,9 @@ export default function Checkout() {
 			} else {
 				navigate(`/order/${maybeId}/confirmation`, { replace: true });
 			}
+		} catch (error) {
+			console.error('Order submission failed', error);
+			// Error is handled - user stays on checkout page to retry
 		} finally {
 			setSubmitting(false);
 		}

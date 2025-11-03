@@ -15,6 +15,7 @@ export default function ProductDetails() {
 		if (!productId) return;
 		getProductById(productId)
 			.then(setProduct)
+			.catch(() => setProduct(null))
 			.finally(() => setLoading(false));
 	}, [productId]);
 
