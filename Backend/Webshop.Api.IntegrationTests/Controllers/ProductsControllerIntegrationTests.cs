@@ -8,7 +8,7 @@ using Webshop.Infrastructure;
 
 namespace Webshop.Api.IntegrationTests.Controllers;
 
-[Trait("Category", "Integration")]
+[Trait("Category", "API")]
 public class ProductsControllerIntegrationTests : IClassFixture<CustomWebApplicationFactory>, IAsyncLifetime
 {
     private readonly HttpClient _client;

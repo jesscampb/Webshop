@@ -11,6 +11,7 @@ namespace Webshop.Api.IntegrationTests.Controllers;
 public record DiscountValidationResponse(bool Valid, decimal DiscountAmount, string Code);
 public record ErrorResponse(string Error);
 
+[Trait("Category", "API")]
 public class DiscountsControllerIntegrationTests : IAsyncLifetime
 {
     private readonly CustomWebApplicationFactory _factory;
