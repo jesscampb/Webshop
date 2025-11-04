@@ -13,7 +13,9 @@
     "test:integration": "vitest --run --config vitest.integration.config.ts",
     "test:all": "npm run test:unit && npm run test:integration",
     "test:watch": "vitest --watch",
-    "test:coverage": "vitest --coverage",
+    "test:coverage": "vitest run --coverage",
+    "test:integration:coverage": "vitest run --config vitest.integration.config.ts --coverage",
+    "test:coverage:all": "vitest run --coverage && vitest run --config vitest.integration.config.ts --coverage",
     "test:ui": "vitest --ui"
   },
   "dependencies": {
@@ -31,6 +33,7 @@
     "@types/react": "^19.1.16",
     "@types/react-dom": "^19.1.9",
     "@vitejs/plugin-react": "^5.0.4",
+    "@vitest/coverage-v8": "^4.0.6",
     "@vitest/ui": "^4.0.6",
     "eslint": "^9.36.0",
     "eslint-plugin-react-hooks": "^5.2.0",

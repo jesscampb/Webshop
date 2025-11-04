@@ -31,6 +31,7 @@ export default function ProductList() {
 				}
 				setProducts(items);
 			})
+			.catch(() => setProducts([]))
 			.finally(() => setLoading(false));
 	}, [search, minPrice, maxPrice]);
 
