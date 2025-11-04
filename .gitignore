@@ -1,1 +1,8 @@
-/utputFormat
+# Test Coverage Reports (generated files)
+Backend/TestResults/
+Frontend/web/coverage/
+
+# Playwright Reports (generated files)
+Frontend/web/playwright-report/
+Frontend/web/test-results/
+Frontend/web/.playwright/
