@@ -28,4 +28,9 @@ Thumbs.db
 
 # EF Core Migrations snapshots can be committed; nothing to ignore specifically
 
+# Test Coverage
+TestResults/
+*.coverage
+*.coveragexml
+
 
