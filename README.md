@@ -1,4 +1,4 @@
-# Webshop - Full Stack E-commerce Application
+# Webshop - Full Stack AI-generated E-commerce Application
 
 A modern webshop built with .NET 9 backend and React TypeScript frontend, featuring comprehensive automated testing.
 
